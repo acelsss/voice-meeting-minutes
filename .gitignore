@@ -1,0 +1,15 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+*.log
+*.pid
+*.docx
+
+data/*
+!data/.gitkeep
+
+智能会议纪要与声纹识别系统项目说明.md

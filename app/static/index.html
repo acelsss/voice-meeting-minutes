@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>智能会议纪要</title>
+    <link rel="stylesheet" href="/voice-meeting/static/styles.css" />
+    <script>
+      window.VOICE_MEETING_BASE = location.pathname.startsWith("/voice-meeting") ? "/voice-meeting" : "";
+    </script>
+  </head>
+  <body>
+    <main class="shell">
+      <section id="authView" class="auth-view">
+        <div class="auth-card">
+          <p class="eyebrow">内部测试</p>
+          <h1>智能会议纪要</h1>
+          <p class="subtle">登录后上传会议录音，后台自动转写并生成纪要。页面关闭后，再次登录仍可找回任务。</p>
+
+          <form id="loginForm" class="auth-form" method="post" action=".">
+            <label>用户名<input name="username" autocomplete="username" required /></label>
+            <label>密码<input name="password" type="password" autocomplete="current-password" required /></label>
+            <button type="submit">登录</button>
+          </form>
+
+          <details class="register-drawer">
+            <summary>创建测试账号</summary>
+            <form id="registerForm" class="auth-form compact" method="post" action=".">
+              <label>用户名<input name="username" autocomplete="username" required /></label>
+              <label>密码<input name="password" type="password" autocomplete="new-password" required /></label>
+              <label>邀请码<input name="invite_code" autocomplete="off" /></label>
+              <button type="submit" class="secondary">创建账号</button>
+            </form>
+          </details>
+
+          <div id="authStatus" class="status"></div>
+        </div>
+      </section>
+
+      <section id="appView" class="workspace" hidden>
+        <aside class="panel side-panel">
+          <div class="user-row">
+            <div>
+              <p class="eyebrow">智能会议纪要</p>
+              <strong id="currentUser">-</strong>
+            </div>
+            <button id="logoutButton" class="secondary small" type="button">退出</button>
+          </div>
+
+          <form id="uploadForm" class="upload-box">
+            <label class="file-label">
+              <span>上传音频</span>
+              <input id="audioFile" type="file" accept=".mp3,.wav,.m4a,.aac,.flac,.ogg,audio/*" />
+            </label>
+            <button id="uploadButton" type="submit">开始处理</button>
+          </form>
+
+          <div class="progress-box">
+            <div class="progress-head">
+              <span id="jobStage">等待任务</span>
+              <strong id="jobProgress">0%</strong>
+            </div>
+            <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+            <p id="status" class="status">登录后可上传音频。</p>
+          </div>
+
+          <div id="exports" class="exports" hidden>
+            <a id="docxExport" href="#">下载 Word</a>
+            <a id="minutesExport" href="#">下载 Markdown</a>
+            <a id="transcriptExport" href="#">下载 TXT</a>
+          </div>
+          <div id="warnings" class="warnings"></div>
+
+          <section class="voiceprint-section">
+            <div class="section-title">
+              <h2>声纹库</h2>
+              <button id="refreshPeople" class="secondary small" type="button">刷新</button>
+            </div>
+            <form id="personForm" class="person-form">
+              <input name="name" placeholder="人员姓名" required />
+              <input name="notes" placeholder="备注，可不填" />
+              <button type="submit">添加</button>
+            </form>
+            <div id="peopleList" class="people-list"></div>
+          </section>
+
+          <section class="history-section">
+            <div class="section-title">
+              <h2>历史任务</h2>
+              <button id="refreshJobs" class="secondary small" type="button">刷新</button>
+            </div>
+            <div id="jobList" class="job-list"></div>
+          </section>
+        </aside>
+
+        <section class="panel result-panel">
+          <div id="speakerEditor" class="speaker-editor" hidden></div>
+          <div class="tabs">
+            <button class="tab active" data-target="minutes">会议纪要</button>
+            <button class="tab" data-target="transcript">逐字稿</button>
+            <button class="tab" data-target="meta">元信息</button>
+          </div>
+          <pre id="minutes" class="content active"></pre>
+          <pre id="transcript" class="content"></pre>
+          <pre id="meta" class="content"></pre>
+        </section>
+      </section>
+      <datalist id="peopleNames"></datalist>
+    </main>
+    <script src="/voice-meeting/static/app.js"></script>
+  </body>
+</html>

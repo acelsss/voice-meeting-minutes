@@ -1,0 +1,16 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+openai==1.59.7
+pydantic-settings==2.7.1
+imageio-ffmpeg==0.6.0
+socksio==1.0.0
+python-docx==1.1.2
+requests==2.32.5
+
+# Optional runtime dependencies for local ASR / speaker models.
+# Install these when you are ready to run the full offline pipeline:
+# funasr
+# modelscope
+# torch
+# torchaudio
